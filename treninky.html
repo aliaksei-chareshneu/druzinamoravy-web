@@ -55,7 +55,30 @@ input,select,textarea{background:#0d151d!important;color:#e8e2d4!important;borde
 <header><nav class="wrap" aria-label="Hlavní navigace"><a href="./" class="brand" style="text-decoration:none">DRUŽINA MORAVY<small>BRNO</small></a><div class="navlinks"><a href="sport-a-pohyb-brno.html">Sport a pohyb</a><a href="volny-cas-brno.html">Volný čas</a><a href="demo-lekce.html">Demo lekce</a><a href="treninky.html" aria-current="page">Tréninky</a><a href="prochazky.html">Procházky</a><a href="programy.html">Programy</a><a href="zapojeni.html">Zapojit se</a><a href="./#o-nas">O spolku</a><a href="#kontakt">Kontakt</a></div></nav></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-inner"><p class="eyebrow">Družina Moravy • Brno</p><h1>Pravidelné tréninky historického šermu</h1><p class="lead">Historické evropské bojové umění jako pohyb, soustředění a komunita. Tréninky pořádá  Družina Moravy, a vítáni jsou i úplní začátečníci.</p><a class="btn" href="#kontakt">Kontakt</a></div></section>
-<div class="strip"><div class="wrap"><span>Čtyři tréninky týdně</span><span>Oblast Nová Zbrojovka</span><span>Začátečníci vítáni</span></div></div>
+<div class="wrap">
+<p id="next-training" aria-live="polite" style="font-weight:800;font-size:20px;color:#e8b64c;margin:14px 0">Nejbližší trénink: načítám termín…</p>
+<script>
+(function(){
+  var schedule={1:[18,20],3:[17,19],4:[18,20],6:[18,20]}; // Mon Wed Thu Sat, Europe/Prague
+  var exceptions={'2026-12-16':true,'2026-12-17':true};
+  var fmtDay=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',weekday:'long',day:'numeric',month:'numeric'});
+  var partsFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'});
+  function pragueParts(d){var o={};partsFmt.formatToParts(d).forEach(function(p){o[p.type]=p.value});return o}
+  var now=new Date();
+  for(var add=0;add<21;add++){
+    var d=new Date(now.getTime()+add*86400000), p=pragueParts(d);
+    var dow={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday];
+    if(!schedule[dow])continue;
+    var key=p.year+'-'+p.month+'-'+p.day;
+    if(exceptions[key])continue;
+    var start=schedule[dow][0], end=schedule[dow][1];
+    if(add===0 && (Number(p.hour)>start || (Number(p.hour)===start && Number(p.minute)>0)))continue;
+    document.getElementById('next-training').textContent='Nejbližší trénink: '+fmtDay.format(d)+' '+start+':00–'+end+':00, okolí Nové Zbrojovky. Napiš TRÉNINK do Messengeru, potvrdíme místo a podmínky.';
+    return;
+  }
+})();
+</script>
+<p><a href="https://m.me/100003011278257?ref=TRENINK" rel="noopener" data-cta="messenger-treninky" style="display:inline-block;background:#e8b64c;color:#10243a;font-weight:800;padding:14px 22px;border-radius:10px;text-decoration:none">Napiš TRÉNINK do Messengeru →</a></p></div><div class="strip"><div class="wrap"><span>Čtyři tréninky týdně</span><span>Oblast Nová Zbrojovka</span><span>Začátečníci vítáni</span></div></div>
 <section class="section wrap"><p class="eyebrow">Rozvrh</p><h2>Kdy trénujeme</h2><p class="intro">Tréninky probíhají v oblasti Nové Zbrojovky.</p>
 <table class="schedule"><thead><tr><th>Den</th><th>Čas</th></tr></thead><tbody>
 <tr><td>Pondělí</td><td>18:00–20:00</td></tr>
@@ -87,4 +110,4 @@ document.querySelectorAll('.navlinks a').forEach(a=>a.dataset.cs=a.textContent.t
 function dmLang(l){document.documentElement.lang=l;document.querySelectorAll('.navlinks a').forEach(a=>{a.textContent=(DM_T[l]&&DM_T[l][a.dataset.cs])||a.dataset.cs});document.querySelectorAll('.dm-langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('dm-lang',l)}catch(e){}}
 document.querySelectorAll('.dm-langs button').forEach(b=>b.onclick=()=>dmLang(b.dataset.lang));
 try{const s=localStorage.getItem('dm-lang');if(s)dmLang(s)}catch(e){}
-</script></body></html>
+</script><a href="https://m.me/100003011278257?ref=TRENINK" rel="noopener" data-cta="messenger-sticky" style="display:none" id="stickyMessenger">Napiš TRÉNINK do Messengeru</a><style>@media(max-width:760px){#stickyMessenger{display:block!important;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#e8b64c;color:#10243a;text-align:center;font-weight:800;padding:15px;border-radius:12px;text-decoration:none;box-shadow:0 10px 30px #0006}body{padding-bottom:76px}}</style></body></html>

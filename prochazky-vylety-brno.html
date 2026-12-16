@@ -72,5 +72,5 @@ document.querySelectorAll('.navlinks a').forEach(a=>a.dataset.cs=a.textContent.t
 function dmLang(l){document.documentElement.lang=l;document.querySelectorAll('.navlinks a').forEach(a=>{a.textContent=(DM_T[l]&&DM_T[l][a.dataset.cs])||a.dataset.cs});document.querySelectorAll('.dm-langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('dm-lang',l)}catch(e){}}
 document.querySelectorAll('.dm-langs button').forEach(b=>b.onclick=()=>dmLang(b.dataset.lang));
 try{const s=localStorage.getItem('dm-lang');if(s)dmLang(s)}catch(e){}
-</script></body>
+</script><a href="https://m.me/100003011278257?ref=TRENINK" rel="noopener" data-cta="messenger-sticky" style="display:none" id="stickyMessenger">Napiš TRÉNINK do Messengeru</a><style>@media(max-width:760px){#stickyMessenger{display:block!important;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#e8b64c;color:#10243a;text-align:center;font-weight:800;padding:15px;border-radius:12px;text-decoration:none;box-shadow:0 10px 30px #0006}body{padding-bottom:76px}}</style></body>
 </html>
