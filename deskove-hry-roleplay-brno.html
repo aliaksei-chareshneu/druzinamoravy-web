@@ -106,5 +106,47 @@ const DM_READY={"ready": {"cs": "<strong>Hotová parta, snadný první krok.</st
 function dmLang(l){document.documentElement.lang=l;document.querySelectorAll('.navlinks a').forEach(a=>{a.textContent=(DM_T[l]&&DM_T[l][a.dataset.cs])||a.dataset.cs});document.querySelectorAll('[data-dm]').forEach(e=>{const v=DM_READY[e.dataset.dm]&&(DM_READY[e.dataset.dm][l]||DM_READY[e.dataset.dm].cs);if(v)e.innerHTML=v});document.querySelectorAll('.dm-langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('dm-lang',l)}catch(e){}}
 document.querySelectorAll('.dm-langs button').forEach(b=>b.onclick=()=>dmLang(b.dataset.lang));
 try{const s=localStorage.getItem('dm-lang');if(s)dmLang(s)}catch(e){}
-</script><a href="https://m.me/100003011278257?ref=HRY" rel="noopener" data-cta="messenger-sticky" style="display:none" id="stickyMessenger" data-dm="cta">První krok: napište TRÉNINK do Messengeru →</a><style>@media(max-width:760px){#stickyMessenger{display:block!important;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#e8b64c;color:#10243a;text-align:center;font-weight:800;padding:15px;border-radius:12px;text-decoration:none;box-shadow:0 10px 30px #0006}body{padding-bottom:76px}}</style><script>(function(){var el=document.getElementById('next-training');if(!el)return;var schedule={1:[18,20],3:[17,19],4:[18,20],6:[18,20]};var exceptions={'2026-12-16':1,'2026-12-17':1,'2026-12-23':0,'2026-12-24':1,'2026-12-25':1,'2026-12-26':0,'2026-12-31':1,'2027-01-01':1};var fmt=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',weekday:'long',day:'numeric',month:'numeric'});var pf=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'});var now=new Date();for(var add=0;add<21;add++){var d=new Date(now.getTime()+add*864e5),o={};pf.formatToParts(d).forEach(function(p){o[p.type]=p.value});var dow={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];if(!schedule[dow])continue;var key=o.year+'-'+o.month+'-'+o.day;if(exceptions[key])continue;var st=schedule[dow][0];if(add===0&&(Number(o.hour)>st||(Number(o.hour)===st&&Number(o.minute)>0)))continue;el.textContent='Nejbližší trénink: '+fmt.format(d)+' '+st+':00–'+schedule[dow][1]+':00, okolí Nové Zbrojovky. Začátečníci vítáni, odpovíme co nejdříve; účast je jen po písemném potvrzení, dotaz není rezervace.';return}})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/"]');if(!a)return;var ref=(a.href.match(/ref=([^&]+)/)||[])[1]||'';window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'click_messenger',page:location.pathname,ref:ref});if(window.gtag)gtag('event','click_messenger',{page:location.pathname,ref:ref})});</script><script>try{const s=localStorage.getItem('dm-lang');if(s)dmLang(s)}catch(e){}</script><script>(function(){var e=document.getElementById('next-training');if(e&&new Date()>new Date('2026-12-19T20:00:00+01:00')){e.textContent='Další termín a místo potvrdíme písemně předem. Dotaz není rezervace; bez potvrzení prosím nechoďte.';}})();</script></body>
+</script><a href="https://m.me/100003011278257?ref=HRY" rel="noopener" data-cta="messenger-sticky" style="display:none" id="stickyMessenger" data-dm="cta">První krok: napište TRÉNINK do Messengeru →</a><style>@media(max-width:760px){#stickyMessenger{display:block!important;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#e8b64c;color:#10243a;text-align:center;font-weight:800;padding:15px;border-radius:12px;text-decoration:none;box-shadow:0 10px 30px #0006}body{padding-bottom:76px}}</style><script>(function(){var el=document.getElementById('next-training');if(!el)return;var schedule={1:[18,20],3:[17,19],4:[18,20],6:[18,20]};var exceptions={'2026-12-16':1,'2026-12-17':1,'2026-12-23':0,'2026-12-24':1,'2026-12-25':1,'2026-12-26':0,'2026-12-31':1,'2027-01-01':1};var fmt=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',weekday:'long',day:'numeric',month:'numeric'});var pf=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'});var now=new Date();for(var add=0;add<21;add++){var d=new Date(now.getTime()+add*864e5),o={};pf.formatToParts(d).forEach(function(p){o[p.type]=p.value});var dow={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];if(!schedule[dow])continue;var key=o.year+'-'+o.month+'-'+o.day;if(exceptions[key])continue;var st=schedule[dow][0];if(add===0&&(Number(o.hour)>st||(Number(o.hour)===st&&Number(o.minute)>0)))continue;el.textContent='Nejbližší trénink: '+fmt.format(d)+' '+st+':00–'+schedule[dow][1]+':00, okolí Nové Zbrojovky. Začátečníci vítáni, odpovíme co nejdříve; účast je jen po písemném potvrzení, dotaz není rezervace.';return}})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/"]');if(!a)return;var ref=(a.href.match(/ref=([^&]+)/)||[])[1]||'';window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'click_messenger',page:location.pathname,ref:ref});if(window.gtag)gtag('event','click_messenger',{page:location.pathname,ref:ref})});</script><script>try{const s=localStorage.getItem('dm-lang');if(s)dmLang(s)}catch(e){}</script><script>(function(){var e=document.getElementById('next-training');if(e&&new Date()>new Date('2026-12-19T20:00:00+01:00')){e.textContent='Další termín a místo potvrdíme písemně předem. Dotaz není rezervace; bez potvrzení prosím nechoďte.';}})();</script>
+<!-- contact-overlay v1 2026-12-17: Messenger / Instagram / Gmail choice -->
+<style>
+#co{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:#02070fd9;backdrop-filter:blur(6px);padding:16px}
+#co.open{display:flex}
+#co .box{background:#0B2440;border:1px solid #D8B96E66;border-radius:24px;max-width:440px;width:100%;padding:28px 22px 22px;box-shadow:0 30px 80px #000c;animation:coUp .25s ease}
+@keyframes coUp{from{transform:translateY(24px);opacity:0}}
+#co h3{margin:0 0 6px;font-size:26px;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em}
+#co p{margin:0 0 18px;color:#C9D6E4;font-size:16px}
+#co a.ch{display:flex;align-items:center;gap:14px;padding:17px 18px;margin-top:10px;border-radius:16px;background:#FFFFFF0D;border:1px solid #FFFFFF22;font-weight:800;font-size:18px;color:#F4EFE3;text-decoration:none;transition:.15s}
+#co a.ch:hover,#co a.ch:focus{border-color:#D8B96E;background:#D8B96E22;transform:translateY(-2px)}
+#co a.ch small{display:block;font-weight:600;font-size:13px;color:#B9C9DA;margin-top:2px}
+#co a.ch .arr{margin-left:auto;color:#D8B96E;font-size:20px}
+#co .x{margin-top:16px;width:100%;background:none;border:0;color:#8FA6BC;font-size:15px;padding:10px;cursor:pointer;font-weight:700}
+@media(min-width:640px){#co{align-items:center}}
+</style>
+<div id="co" role="dialog" aria-modal="true" aria-labelledby="co-t" hidden>
+<div class="box">
+<h3 id="co-t">Kde ti to vyhovuje?</h3>
+<p>Napiš jedno slovo: <strong id="co-kw" style="color:#D8B96E">TRÉNINK</strong>. Pošleme termín a QR, místo máš po zaplacení.</p>
+<a class="ch" id="co-ms" href="https://m.me/100003011278257?ref=TRENINK">Messenger<small>Nejrychlejší odpověď</small><span class="arr">→</span></a>
+<a class="ch" id="co-ig" href="https://ig.me/m/druzinamoravy" target="_blank" rel="noopener">Instagram<small>@druzinamoravy — napiš slovo do DM</small><span class="arr">→</span></a>
+<a class="ch" id="co-gm" href="mailto:admin@druzinamoravy.cz">Gmail<small>admin@druzinamoravy.cz</small><span class="arr">→</span></a>
+<button class="x" id="co-x" type="button">Zavřít</button>
+</div></div>
+<script>
+(function(){var co=document.getElementById('co');if(!co)return;
+var words={TRENINK:'TRÉNINK',PROCHAZKA:'PROCHÁZKA',AKCE:'AKCE',DEMO:'DEMO',HRY:'HRY',KOMUNITA:'KOMUNITA',LUK:'LUKOSTŘELBA',ROLEPLAY:'ROLEPLAY',SPORT:'SPORT',TYM:'TÝM',VOLNYCAS:'VOLNÝ ČAS'};
+var last=null;
+function open(href){var m=/ref=([A-Z]+)/.exec(href||'');var kw=words[m?m[1]:'TRENINK']||'TRÉNINK';
+document.getElementById('co-kw').textContent=kw;
+document.getElementById('co-ms').href=href;
+document.getElementById('co-gm').href='mailto:admin@druzinamoravy.cz?subject='+encodeURIComponent(kw+' — Družina Moravy Brno')+'&body='+encodeURIComponent('Ahoj, píšu slovo '+kw+'. Pošlete mi prosím termín a QR. Díky!');
+co.hidden=false;requestAnimationFrame(function(){co.classList.add('open')});
+document.getElementById('co-ms').focus();document.body.style.overflow='hidden'}
+function close(){co.classList.remove('open');co.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="m.me/"]');
+if(a){e.preventDefault();last=a;open(a.href);return}
+if(e.target===co)close()});
+document.getElementById('co-x').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!co.hidden)close()})})();
+</script>
+</body>
 </html>
