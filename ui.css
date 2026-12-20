@@ -18,12 +18,16 @@ figure.dm-inline-art{display:none!important}
  header{flex-wrap:wrap}
  h1{font-size:clamp(34px,10vw,52px)!important}
 }
-/* Mobile: art is a hero band at top only, never a fixed whole-page picture.
-   Full width contain keeps both banners visible; fades into solid bg. */
+/* Stable header + language dropdown; dimmed concept art behind the WHOLE page on every screen. */
+html,body{overflow-x:hidden}
+header{display:flex!important;align-items:center;gap:10px}
+header>.wrap,header>nav.wrap{flex:1 1 auto;min-width:0}
+.dm-tools{flex:0 0 auto;margin-left:8px;position:relative;z-index:60}
+.dm-lang{width:76px;height:38px;box-sizing:border-box;text-align:center}
 @media(max-width:900px){
- body{position:relative;background:var(--dm-bg)!important}
- body::before{position:absolute;top:0;left:0;right:0;bottom:auto;height:calc(100vw*0.5625 + 150px);max-height:560px;background:var(--dm-art) center top/100% auto no-repeat;filter:brightness(.58) saturate(.95)}
- body::after{position:absolute;top:0;left:0;right:0;bottom:auto;height:calc(100vw*0.5625 + 150px);max-height:560px;background:linear-gradient(180deg,rgba(6,20,38,.18) 0,rgba(6,20,38,.45) 55%,var(--dm-bg) 100%)}
- .card,section,article{background-color:rgba(10,32,58,.94)!important}
- main,.wrap{padding-top:8px}
+ body::before{position:fixed;inset:0;background:var(--dm-art) center/cover no-repeat;filter:brightness(.34) saturate(.9)}
+ body::after{position:fixed;inset:0;background:linear-gradient(180deg,rgba(6,20,38,.62),rgba(6,20,38,.9) 75%)}
+ .card,section,article{background-color:rgba(10,32,58,.9)!important}
+ header{flex-wrap:nowrap!important}
+ .dm-lang{width:70px}
 }
