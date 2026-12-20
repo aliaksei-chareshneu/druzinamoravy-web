@@ -56,6 +56,11 @@ figure.dm-inline-art{margin:10px 0!important;background:transparent!important}
 figure.dm-inline-art img{display:none!important}
 figure.dm-inline-art figcaption{display:inline-block;background:rgba(6,20,38,.78);
  padding:6px 12px;border-radius:999px;font-size:12px}
+@media(min-width:901px){
+ /* Desktop: art spans full width, anchored top — sides/banners never cropped;
+    only the bottom may fall below a short wide viewport. Mobile unchanged. */
+ body::before{background:var(--dm-art) center top/100% auto no-repeat}
+}
 @media(max-width:900px){
  /* Hero strip: full width, whole picture, no side crop. */
  body::before{position:fixed;inset:0;height:auto;max-height:none;background:var(--dm-art) center/cover no-repeat;filter:brightness(.6) saturate(.95)}
