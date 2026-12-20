@@ -18,3 +18,12 @@ figure.dm-inline-art{display:none!important}
  header{flex-wrap:wrap}
  h1{font-size:clamp(34px,10vw,52px)!important}
 }
+/* Mobile: art is a hero band at top only, never a fixed whole-page picture.
+   Full width contain keeps both banners visible; fades into solid bg. */
+@media(max-width:900px){
+ body{position:relative;background:var(--dm-bg)!important}
+ body::before{position:absolute;top:0;left:0;right:0;bottom:auto;height:calc(100vw*0.5625 + 150px);max-height:560px;background:var(--dm-art) center top/100% auto no-repeat;filter:brightness(.58) saturate(.95)}
+ body::after{position:absolute;top:0;left:0;right:0;bottom:auto;height:calc(100vw*0.5625 + 150px);max-height:560px;background:linear-gradient(180deg,rgba(6,20,38,.18) 0,rgba(6,20,38,.45) 55%,var(--dm-bg) 100%)}
+ .card,section,article{background-color:rgba(10,32,58,.94)!important}
+ main,.wrap{padding-top:8px}
+}
