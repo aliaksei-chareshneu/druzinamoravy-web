@@ -58,15 +58,10 @@ figure.dm-inline-art figcaption{display:inline-block;background:rgba(6,20,38,.78
  padding:6px 12px;border-radius:999px;font-size:12px}
 @media(max-width:900px){
  /* Hero strip: full width, whole picture, no side crop. */
- body{position:relative}
- body::before{position:absolute;top:0;left:0;right:0;bottom:auto;
-  height:calc(100vw*0.5625 + 170px);max-height:600px;
-  background:var(--dm-art) center top/100% auto no-repeat;filter:brightness(.62) saturate(.95)}
- body::after{position:absolute;top:0;left:0;right:0;bottom:auto;
-  height:calc(100vw*0.5625 + 170px);max-height:600px;
-  background:linear-gradient(180deg,rgba(6,20,38,.22) 0,rgba(6,20,38,.5) 55%,var(--dm-bg) 100%)}
- body.dm-page-index::before{filter:brightness(.9) saturate(1)}
- body.dm-page-index::after{background:linear-gradient(180deg,rgba(6,20,38,.08) 0,rgba(6,20,38,.34) 55%,var(--dm-bg) 100%)}
+ body::before{position:fixed;inset:0;height:auto;max-height:none;background:var(--dm-art) center/cover no-repeat;filter:brightness(.6) saturate(.95)}
+ body::after{position:fixed;inset:0;height:auto;max-height:none;background:linear-gradient(180deg,rgba(6,20,38,.38),rgba(6,20,38,.82) 78%)}
+ body.dm-page-index::before{filter:brightness(.78) saturate(1)}
+ body.dm-page-index::after{background:linear-gradient(180deg,rgba(6,20,38,.2),rgba(6,20,38,.62) 78%)}
  .card,section,article{background-color:rgba(10,32,58,.94)!important}
  .dm-burger{display:block}
  .dm-lang{width:70px}
