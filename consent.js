@@ -69,3 +69,5 @@
     document.addEventListener('DOMContentLoaded', show);
   } else { show(); }
 })();
+/* Hardening 2026-12-25: cache-busted include on every page; banner is
+   appended to body and choice persists in localStorage dm-consent. */
