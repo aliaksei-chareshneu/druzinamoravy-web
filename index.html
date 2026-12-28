@@ -44,8 +44,28 @@ form h2{margin:0;font-size:32px}input,select{width:100%;padding:15px;font-size:1
 .cta{margin-top:14px;gap:10px}.btn{padding:15px 20px;font-size:18px}
 .scrolltap{display:block;text-align:center;margin-top:12px;color:#f2c94c;font-weight:900;text-decoration:none;font-size:16px}
 @media(min-width:800px){.hero img.bg{height:58svh}.hero-in{padding:22px 6vw}}
+
+.chips button.chip{cursor:pointer;font:inherit;box-shadow:0 4px 0 #07182e,0 0 0 1px #f2c94c66;transition:transform .12s,background .12s}
+.chips button.chip:hover,.chips button.chip:focus-visible{transform:translateY(-2px);background:#1b4a7d;outline:2px solid #f2c94c}
+.chips button.chip:active{transform:translateY(2px);box-shadow:0 1px 0 #07182e}
+.chips button.chip[aria-pressed="true"]{background:#f2c94c;color:#07182e;border-color:#fff}
+.interest{display:none;margin-top:12px;background:#fff;color:#07182e;border-radius:16px;padding:14px 16px;font-size:17px;max-width:760px}
+.interest.show{display:block}.interest b{font-size:20px}.interest a{font-weight:900;color:#b3271e}
+.tariffs{display:grid;gap:10px}.tariffs label{display:flex;gap:10px;align-items:center;border:2px solid #c9d4e2;border-radius:14px;padding:14px;cursor:pointer;font-weight:800}
+.tariffs label:has(input:checked){border-color:#d43a2a;background:#fff4f2}
+.tariffs input{width:auto}.tariffs .amt{margin-left:auto;font-size:22px}
+form label.lab{font-weight:900;display:grid;gap:6px}
 </style></head><body>
-<header class="hero"><img class="bg" src="assets/hero-sharp.svg" alt="Lidé v Brně v pohybu s měkkými meči a štíty"><div class="hero-in"><span class="badge">BRNO · PO/SO/ST/ČT 18:00–20:00</span><h1>Sedíš celý den?<br><span class="gold">Přijď se hýbat s partou.</span></h1><p class="lead">Měkký meč, štít a luk. Bezpečně, venku, mezi lidmi. Žádná ocel, žádné rány do hlavy.</p><div class="chips"><span class="chip">Luk</span><span class="chip">LARP a role</span><span class="chip">Turnaje</span><span class="chip">Vedení týmu</span><span class="chip">Historie</span><span class="chip">Zdravý pohyb</span></div><div class="cta"><a class="btn red" href="#objednat">Přijít — 300 Kč</a><a class="btn" href="https://wa.me/420702914842?text=TR%C3%89NINK">WhatsApp · otázky</a></div><a class="scrolltap" href="#detaily">↓ Co tě čeká</a></div></header>
+<header class="hero"><img class="bg" src="assets/hero-sharp.svg" alt="Lidé v Brně v pohybu s měkkými meči a štíty"><div class="hero-in"><span class="badge">BRNO · PO/SO/ST/ČT 18:00–20:00</span><h1>Sedíš celý den?<br><span class="gold">Přijď se hýbat s partou.</span></h1><p class="lead">Měkký meč, štít a luk. Bezpečně, venku, mezi lidmi. Žádná ocel, žádné rány do hlavy.</p><p style="margin:12px 0 0;font-weight:900;color:#f2c94c">Co tě láká? Ťukni:</p><div class="chips" role="group" aria-label="Vyber zájem">
+<button type="button" class="chip" data-interest="Luk" data-text="Střelba z luku bezpečnými měkkými šípy, role lučištníka na poli a krytí party. Luk ti půjčíme.">🏹 Luk</button>
+<button type="button" class="chip" data-interest="LARP a role" data-text="Živá rolová hra: rytíř, lučištník, kopiník nebo bojovník se štítem. Kostým na začátek půjčíme zdarma.">🎭 LARP a role</button>
+<button type="button" class="chip" data-interest="Turnaje" data-text="Soutěžení není povinné. Když tě to chytne, připravíme tě na turnaje a naučíme tě vyhrávat.">🏆 Turnaje</button>
+<button type="button" class="chip" data-interest="Vedení týmu" data-text="Vedení lidí, taktika, komunikace pod tlakem a týmový duch — v pohybu, ne u stolu.">🧭 Vedení týmu</button>
+<button type="button" class="chip" data-interest="Historie" data-text="Středověká Morava, Vikingové a rytíři lehce a živě, bez šití za tisíce a pletení kroužkové zbroje roky.">🏰 Historie</button>
+<button type="button" class="chip" data-interest="Zdravý pohyb" data-text="Zdravé hýbání v partě lidí na čerstvém vzduchu, bezpečně a bez hrozeb. Přijď sám/sama, je to normální.">🌿 Zdravý pohyb</button>
+<button type="button" class="chip" data-interest="Noví lidé" data-text="Hotová parta už tu je. Nováčka spárujeme se zkušeným člověkem, během dvou hodin jsi mezi lidmi.">🤝 Noví lidé</button>
+<button type="button" class="chip" data-interest="Tým / firma" data-text="Nový týmový sport pro váš tým: reakce, taktika a komunikace. Skupina 8–20 lidí, 90 minut, 7 900 Kč.">👥 Tým / firma</button>
+</div><div class="interest" id="interestBox" aria-live="polite"></div><div class="cta"><a class="btn red" href="#objednat">Přijít — 300 Kč</a><a class="btn" href="https://wa.me/420702914842?text=TR%C3%89NINK">WhatsApp · otázky</a></div><a class="scrolltap" href="#detaily">↓ Co tě čeká</a></div></header>
 <main id="detaily">
 <section class="segments">
 <article class="seg"><div class="kicker">Nemáš partu?</div><h2>Hotová parta</h2>
@@ -53,7 +73,7 @@ form h2{margin:0;font-size:32px}input,select{width:100%;padding:15px;font-size:1
 <p><b>První návštěva 300 Kč · Starter 4 za 1 000 Kč</b></p><a class="btn" href="#objednat">Chci přijít sám/sama</a></article>
 <article class="seg team" id="tym"><div class="kicker">Máš tým?</div><h2>Nový týmový sport pro váš tým</h2>
 <p>Pro ty, kdo už sportují: jiná forma týmové hry. Čtení soupeře, reakce, krytí, taktika a komunikace pod tlakem — neméně, místy i bezpečněji než volejbal.</p>
-<p>Přijď s týmem, kolegy nebo celou partou. <b>Skupina 8–20 lidí, 90 minut, 7 900 Kč.</b></p><a class="btn" href="#objednat" onclick="document.getElementById('product').value='7900'">Objednat pro tým</a></article>
+<p>Přijď s týmem, kolegy nebo celou partou. <b>Skupina 8–20 lidí, 90 minut, 7 900 Kč.</b></p><a class="btn" href="#objednat" onclick="document.querySelector('input[name=product][value=&quot;7900&quot;]').checked=true">Objednat pro tým</a></article>
 </section>
 
 <section class="proof" aria-label="Skuteční lidé a skupiny">
@@ -80,10 +100,14 @@ form h2{margin:0;font-size:32px}input,select{width:100%;padding:15px;font-size:1
 <section class="order" id="objednat">
 <form id="f"><h2>Objednat a zaplatit hned</h2>
 <p>Vyber, vyplň a zaplať QR kódem. Žádné čekání na odpověď, místo držíme po připsání platby.</p>
-<input name="name" required placeholder="Jméno a příjmení / název týmu">
-<input name="contact" required placeholder="Telefon / WhatsApp nebo e-mail">
-<select name="date" required><option value="">Vyber den</option><option>Pondělí 18:00</option><option>Sobota 18:00</option><option>Středa / čtvrtek na vyžádání</option><option>Tým — domluvíme termín</option></select>
-<select name="product" id="product"><option value="300">První návštěva — 300 Kč</option><option value="1000">Starter 4 — 1 000 Kč</option><option value="7900">Tým / skupina 8–20 — 7 900 Kč</option></select>
+<label class="lab">Jméno a příjmení<input name="name" required autocomplete="name" placeholder="Jan Novák / název týmu"></label>
+<label class="lab">Kam ti můžeme napsat?<input name="contact" required placeholder="Odkaz na profil, WhatsApp, Telegram, Instagram, e-mail… cokoli, kde tě zastihneme"></label>
+<label class="lab">Datum — ťukni a vyber v kalendáři<input type="date" name="date" id="date" required></label>
+<p style="margin:0;font-weight:900">Tarif</p><div class="tariffs">
+<label><input type="radio" name="product" value="300" checked> Jednorázová první návštěva, 2 hodiny <span class="amt">300 Kč</span></label>
+<label><input type="radio" name="product" value="1000"> Starter 4 — čtyři návštěvy do 30 dnů <span class="amt">1 000 Kč</span></label>
+<label><input type="radio" name="product" value="7900"> Skupina / tým 8–20 lidí, 90 minut <span class="amt">7 900 Kč</span></label>
+</div><input type="hidden" name="interest" id="interestField">
 <label><input type="checkbox" required style="width:auto"> Je mi 18+ / přihlašuji dítě 10–17 let jako rodič či zákonný zástupce</label>
 <button class="btn red" type="submit">Zobrazit QR k platbě</button>
 </form>
@@ -101,13 +125,25 @@ form h2{margin:0;font-size:32px}input,select{width:100%;padding:15px;font-size:1
 <div class="sticky"><a class="btn red" href="#objednat">Přijít — 300 Kč</a><a class="btn" href="https://wa.me/420702914842?text=TR%C3%89NINK">WhatsApp</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+
+const box=document.getElementById('interestBox');
+document.querySelectorAll('button.chip').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('button.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');
+ document.getElementById('interestField').value=b.dataset.interest;
+ try{localStorage.setItem('druzina-interest',b.dataset.interest)}catch(e){}
+ box.innerHTML='<b>'+b.dataset.interest+'</b><br>'+b.dataset.text+'<br><a href="#objednat">Vybrat datum a přijít ↓</a>';
+ box.classList.add('show');});
+const dateEl=document.getElementById('date');
+dateEl.min=new Date().toISOString().slice(0,10);
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
 const amount=d.get('product'), vs='27'+String(Date.now()).slice(-8);
-const msg=`Druzina Moravy ${d.get('name')} ${d.get('date')}`;
+const dateCz=new Date(d.get('date')+'T18:00').toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' 18:00';
+const msg=`Druzina Moravy ${d.get('name')} ${dateCz}`;
 const spd=`SPD*1.0*ACC:CZ4220100000002703598853*AM:${amount}.00*CC:CZK*X-VS:${vs}*MSG:${msg}`;
 document.getElementById('qr').innerHTML='';new QRCode(document.getElementById('qr'),{text:spd,width:260,height:260});
-document.getElementById('details').innerHTML=`<b>${amount} Kč</b> · variabilní symbol <b>${vs}</b><br>${d.get('name')} · ${d.get('date')}`;
-const text=encodeURIComponent(`ANO Družina Moravy\n${d.get('name')}\n${d.get('contact')}\n${d.get('date')}\n${amount} Kč, VS ${vs}\nPlatím QR na účet spolku`);
+document.getElementById('details').innerHTML=`<b>${amount} Kč</b> · variabilní symbol <b>${vs}</b><br>${d.get('name')} · ${dateCz}${d.get('interest')?' · zájem: '+d.get('interest'):''}`;
+const text=encodeURIComponent(`ANO Družina Moravy\n${d.get('name')}\n${d.get('contact')}\n${dateCz}\nZájem: ${d.get('interest')||'-'}\n${amount} Kč, VS ${vs}\nPlatím QR na účet spolku`);
 document.getElementById('wa').href='https://wa.me/420702914842?text='+text;
 document.getElementById('mail').href='mailto:admin@druzinamoravy.cz?subject='+encodeURIComponent('ANO VS '+vs)+'&body='+text;
 document.getElementById('pay').style.display='block';document.getElementById('pay').scrollIntoView();}
