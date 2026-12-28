@@ -58,17 +58,67 @@ form label.lab{font-weight:900;display:grid;gap:6px}
 .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:4px 2px 10px;margin:12px -18px 4px;padding-left:18px;padding-right:18px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button.chip{flex:0 0 148px;height:168px;border-radius:22px;scroll-snap-align:start;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;font-size:19px;font-weight:950;text-align:left;color:#fff;text-shadow:0 2px 10px #000;border:3px solid transparent;box-shadow:0 10px 24px #0008;transition:transform .2s,border-color .2s}
 .chips button.chip[aria-pressed="true"]{border-color:#2ee06f;transform:scale(1.04);background-color:#16803c}
-@media(min-width:800px){.chips button.chip{flex-basis:190px;height:210px}}</style></head><body>
-<header class="hero"><img class="bg" id="heroImg" src="assets/hero-sharp.svg" alt="Lidé v Brně v pohybu s měkkými meči a štíty"><div class="hero-in"><span class="badge">BRNO · PO/SO/ST/ČT 18:00–20:00</span><h1>Historie, fantasy, luk a meč:<br><span class="gold">pohyb, komunita, parta, LARP — Brno.</span></h1><p class="lead">Měkký meč, štít a luk. Bezpečně, venku, mezi lidmi. Žádná ocel, žádné rány do hlavy.</p><p style="margin:12px 0 0;font-weight:900;color:#7ee2a0">Co tě láká? Ťukni:</p><div class="chips" role="group" aria-label="Vyber zájem">
-<button type="button" class="chip" data-interest="Luk" data-img="assets/interest-luk.svg" data-text="Střelba z luku bezpečnými měkkými šípy, role lučištníka na poli a krytí party. Luk ti půjčíme." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-luk.svg)">🏹 Luk</button>
-<button type="button" class="chip" data-interest="LARP a role" data-img="assets/interest-larp.svg" data-text="Živá rolová hra: rytíř, lučištník, kopiník nebo bojovník se štítem. Kostým na začátek půjčíme zdarma." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-larp.svg)">🎭 LARP a role</button>
-<button type="button" class="chip" data-interest="Turnaje" data-img="assets/interest-turnaje.svg" data-text="Soutěžení není povinné. Když tě to chytne, připravíme tě na turnaje a naučíme tě vyhrávat." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-turnaje.svg)">🏆 Turnaje</button>
-<button type="button" class="chip" data-interest="Vedení týmu" data-img="assets/interest-vedeni.svg" data-text="Vedení lidí, taktika, komunikace pod tlakem a týmový duch — v pohybu, ne u stolu." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-vedeni.svg)">🧭 Vedení týmu</button>
-<button type="button" class="chip" data-interest="Historie" data-img="assets/interest-historie.svg" data-text="Středověká Morava, Vikingové a rytíři lehce a živě, bez šití za tisíce a pletení kroužkové zbroje roky." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-historie.svg)">🏰 Historie</button>
-<button type="button" class="chip" data-interest="Zdravý pohyb" data-img="assets/interest-pohyb.svg" data-text="Zdravé hýbání v partě lidí na čerstvém vzduchu, bezpečně a bez hrozeb. Přijď sám/sama, je to normální." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-pohyb.svg)">🌿 Zdravý pohyb</button>
-<button type="button" class="chip" data-interest="Noví lidé" data-img="assets/interest-lide.svg" data-text="Hotová parta už tu je. Nováčka spárujeme se zkušeným člověkem, během dvou hodin jsi mezi lidmi." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-lide.svg)">🤝 Noví lidé</button>
-<button type="button" class="chip" data-interest="Tým / firma" data-img="assets/interest-tym.svg" data-text="Nový týmový sport pro váš tým: reakce, taktika a komunikace. Skupina 8–20 lidí, 90 minut, 7 900 Kč." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-tym.svg)">👥 Tým / firma</button>
-</div><div class="interest" id="interestBox" aria-live="polite"></div><div class="cta"><a class="btn red" href="#objednat">Přijít — 300 Kč</a><a class="btn wa" href="https://wa.me/420702914842?text=TR%C3%89NINK">WhatsApp · otázky</a></div><a class="scrolltap" href="#detaily">↓ Co tě čeká</a></div></header>
+@media(min-width:800px){.chips button.chip{flex-basis:190px;height:210px}}
+/* v7: design 06-modern-swipe-cards */
+.hero{display:block;min-height:auto;background:#07182e;overflow:hidden}
+.hero-media{position:relative;height:40svh;min-height:315px;max-height:460px;overflow:hidden}
+.hero-media img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:opacity .25s}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,36,.42),transparent 34%,rgba(7,24,46,.18) 58%,#07182e 99%)}
+.topbar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;color:#fff;font-weight:950;letter-spacing:.06em;font-size:17px;text-shadow:0 2px 12px #000}
+.topbar a{text-decoration:none;font-size:26px;line-height:1}
+.hero-title{position:absolute;z-index:3;left:18px;right:18px;bottom:12px;color:#fff}
+.hero-title h1{font-size:clamp(40px,11vw,76px);line-height:.98;margin:0 0 7px;text-shadow:0 3px 22px #000a}
+.hero-title .lead{font-size:19px;line-height:1.28;margin:0;max-width:640px;text-shadow:0 2px 14px #000}
+.sched{margin:9px 0 0;font-size:15.5px;font-weight:750;color:#eef4fb;text-shadow:0 2px 10px #000}
+.hero-in{width:100%;margin:0;padding:2px 0 16px;background:#07182e}
+.pick-head{display:flex;justify-content:space-between;align-items:baseline;padding:4px 18px 2px;color:#fff}
+.pick-head h2{font-size:27px;margin:0;letter-spacing:-.01em}
+.pick-head span{color:#c7d5e6;font-size:16px}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0;padding:10px 18px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button.chip{position:relative;flex:0 0 min(74vw,340px);height:min(66vw,300px);border-radius:26px;scroll-snap-align:center;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:18px;text-align:left;color:#fff;border:4px solid transparent;box-shadow:0 14px 30px #0009;transform:scale(.965);opacity:.94;transition:transform .25s,border-color .25s,opacity .25s;cursor:pointer;font:inherit}
+.chips button.chip[aria-pressed="true"]{border-color:#ffd400;transform:scale(1);opacity:1;background-color:transparent}
+.card-badge{display:none;position:absolute;top:14px;left:14px;background:#ffd400;color:#07182e;font-weight:950;font-size:14px;letter-spacing:.05em;padding:6px 12px;border-radius:999px;text-shadow:none}
+.chips button.chip[aria-pressed="true"] .card-badge{display:block}
+.card-title{font-size:29px;font-weight:950;line-height:1.05;text-shadow:0 2px 12px #000}
+.card-sub{font-size:16.5px;margin-top:5px;color:#f2f6fb;text-shadow:0 2px 10px #000}
+.interest{display:none;margin:2px 18px 0;background:#102f52;color:#fff;border:1px solid #ffffff2e;border-left:5px solid #ffd400;border-radius:18px;padding:14px 16px;font-size:17px;line-height:1.35;max-width:none}
+.interest.show{display:block}.interest b{font-size:19px}.interest .safe{color:#bcd0e6}
+.cta{display:block;margin:14px 18px 0}
+.btn.cta-main{display:block;text-align:center;background:#ffd400;color:#07182e;padding:17px 20px;border-radius:999px;font-size:21px;font-weight:950;text-decoration:none;box-shadow:0 10px 26px #0007}
+.wa-link{display:block;text-align:center;padding:11px 0 2px;color:#dbe6f3;font-size:17px;text-decoration:none}
+.sticky{transform:translateY(130%);transition:transform .25s}.sticky.show{transform:none}
+@media(min-width:800px){
+ .hero-media{height:56svh;max-height:620px}
+ .topbar{padding:20px 6vw}.hero-title{left:6vw;right:6vw;bottom:26px}
+ .pick-head{padding:10px 6vw 2px}.pick-head h2{font-size:34px}
+ .chips{padding:12px 6vw 16px}.chips button.chip{flex-basis:350px;height:330px}
+ .interest{margin-left:6vw;margin-right:6vw;max-width:820px}
+ .cta{margin-left:6vw;margin-right:6vw;max-width:820px}
+}
+</style></head><body>
+<header class="hero" id="top">
+<div class="hero-media"><img class="bg" id="heroImg" src="assets/hero-sharp.svg" alt="Lidé v Brně v pohybu s měkkými bezpečnými zbraněmi">
+<div class="topbar"><span>DRUŽINA MORAVY</span><a href="#detaily" aria-label="Více informací">☰</a></div>
+<div class="hero-title"><h1>Sedíš celý den?</h1>
+<p class="lead">Přijď se hýbat s partou. Historie, fantasy, luk i měkký meč.</p>
+<p class="sched">PO/SO 18:00–20:00 · ST/ČT na vyžádání · Brno</p></div></div>
+<div class="hero-in">
+<div class="pick-head"><h2>Co tě láká nejvíc?</h2><span>swipe →</span></div>
+<div class="chips" id="chips" role="group" aria-label="Vyber zájem">
+<button type="button" class="chip" aria-pressed="true" data-interest="LARP a role" data-img="assets/interest-larp.svg" data-text="Kostým i měkké bezpečné zbraně dáme na místě. Přijď sám/sama, je to normální." style="background-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.74)),url(assets/interest-larp.svg)"><span class="card-badge">VYBRÁNO</span><span class="card-title">LARP a role</span><span class="card-sub">kostým dáme · příběh žiješ ty</span></button>
+<button type="button" class="chip" aria-pressed="false" data-interest="Zdravý pohyb" data-img="assets/interest-pohyb.svg" data-text="Dvě hodiny pohybu na čerstvém vzduchu, bez výkonnostního tlaku. Měkké bezpečné zbraně, žádná ocel." style="background-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.74)),url(assets/interest-pohyb.svg)"><span class="card-badge">VYBRÁNO</span><span class="card-title">Zdravý pohyb</span><span class="card-sub">venku · bezpečně · s partou</span></button>
+<button type="button" class="chip" aria-pressed="false" data-interest="Luk" data-img="assets/interest-luk.svg" data-text="Střelba z luku bezpečnými měkkými šípy a role lučištníka v partě. Luk ti půjčíme." style="background-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.74)),url(assets/interest-luk.svg)"><span class="card-badge">VYBRÁNO</span><span class="card-title">Luk</span><span class="card-sub">měkké šípy · luk půjčíme</span></button>
+<button type="button" class="chip" aria-pressed="false" data-interest="Noví lidé" data-img="assets/interest-lide.svg" data-text="Hotová parta už tu je. Nováčka spárujeme se zkušeným člověkem, takže v tom nejsi sám/sama." style="background-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.74)),url(assets/interest-lide.svg)"><span class="card-badge">VYBRÁNO</span><span class="card-title">Noví lidé</span><span class="card-sub">přijď sám · parta už tu je</span></button>
+<button type="button" class="chip" aria-pressed="false" data-interest="Historie" data-img="assets/interest-historie.svg" data-text="Středověká Morava, rytíři a Vikingové lehce a živě — bez drahého kostýmu na začátek." style="background-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.74)),url(assets/interest-historie.svg)"><span class="card-badge">VYBRÁNO</span><span class="card-title">Historie</span><span class="card-sub">Morava · rytíři · Vikingové</span></button>
+<button type="button" class="chip" aria-pressed="false" data-interest="Turnaje" data-img="assets/interest-turnaje.svg" data-text="Soutěžení není povinné. Když tě to chytne, připravíme tě na turnaje krok za krokem." style="background-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.74)),url(assets/interest-turnaje.svg)"><span class="card-badge">VYBRÁNO</span><span class="card-title">Turnaje</span><span class="card-sub">jen když chceš</span></button>
+<button type="button" class="chip" aria-pressed="false" data-interest="Vedení týmu" data-img="assets/interest-vedeni.svg" data-text="Vedení lidí, taktika a komunikace pod tlakem — v pohybu, ne u stolu." style="background-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.74)),url(assets/interest-vedeni.svg)"><span class="card-badge">VYBRÁNO</span><span class="card-title">Vedení týmu</span><span class="card-sub">taktika · komunikace</span></button>
+<button type="button" class="chip" aria-pressed="false" data-interest="Tým / firma" data-img="assets/interest-tym.svg" data-text="Nový týmový sport pro váš tým: reakce, taktika a komunikace. Skupina 8–20 lidí, 7 900 Kč." style="background-image:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.74)),url(assets/interest-tym.svg)"><span class="card-badge">VYBRÁNO</span><span class="card-title">Tým / firma</span><span class="card-sub">8–20 lidí · 90 minut</span></button>
+</div>
+<div class="interest show" id="interestBox" aria-live="polite"></div>
+<div class="cta"><a class="btn cta-main" href="#objednat">Přijít — 300 Kč</a>
+<a class="wa-link" href="https://wa.me/420702914842?text=TR%C3%89NINK">WhatsApp · otázky</a></div>
+</div></header>
 <main id="detaily">
 <section class="segments">
 <article class="seg"><div class="kicker">Nemáš partu?</div><h2>Hotová parta</h2>
@@ -129,14 +179,29 @@ form label.lab{font-weight:900;display:grid;gap:6px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 
-const box=document.getElementById('interestBox');
-document.querySelectorAll('button.chip').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('button.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
- b.setAttribute('aria-pressed','true');b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+const box=document.getElementById('interestBox'),chipsEl=document.getElementById('chips');
+let current=null;
+function selectInterest(b,opts={}){
+ if(!b)return; const changed=current!==b; current=b;
+ document.querySelectorAll('button.chip').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
  document.getElementById('interestField').value=b.dataset.interest;
  try{localStorage.setItem('druzina-interest',b.dataset.interest)}catch(e){}
- box.innerHTML='<b>'+b.dataset.interest+'</b><br>'+b.dataset.text+'<br><a href="#objednat">Vybrat datum a přijít ↓</a>';
- box.classList.add('show');const hi=document.getElementById('heroImg');if(b.dataset.img){hi.style.opacity=.35;const pre=new Image();pre.onload=()=>{hi.src=b.dataset.img;hi.alt=b.dataset.interest+' — Družina Moravy Brno';hi.style.opacity=1};pre.src=b.dataset.img;}});
+ box.innerHTML='<b>'+b.dataset.interest+'</b> — '+b.dataset.text+'<br><span class="safe">Žádná ocel, žádné rány do hlavy.</span>';
+ box.classList.add('show');
+ if(opts.scroll)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+ if(changed&&opts.hero){const hi=document.getElementById('heroImg');hi.style.opacity=.35;const pre=new Image();pre.onload=()=>{hi.src=b.dataset.img;hi.alt=b.dataset.interest+' — Družina Moravy Brno';hi.style.opacity=1};pre.src=b.dataset.img;}
+}
+document.querySelectorAll('button.chip').forEach(b=>b.onclick=()=>selectInterest(b,{scroll:true,hero:true}));
+selectInterest(document.querySelector('button.chip'));
+let swipeTimer;
+chipsEl.addEventListener('scroll',()=>{clearTimeout(swipeTimer);swipeTimer=setTimeout(()=>{
+ const c=chipsEl.getBoundingClientRect().left+chipsEl.clientWidth/2;let best=null,bd=1e9;
+ document.querySelectorAll('button.chip').forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;best=b}});
+ if(best&&best!==current)selectInterest(best,{hero:true});
+},140)},{passive:true});
+const sticky=document.querySelector('.sticky');
+new IntersectionObserver(es=>es.forEach(e=>sticky.classList.toggle('show',!e.isIntersecting)),{threshold:.08}).observe(document.querySelector('.hero'));
+
 const dateEl=document.getElementById('date');
 dateEl.min=new Date().toISOString().slice(0,10);
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
