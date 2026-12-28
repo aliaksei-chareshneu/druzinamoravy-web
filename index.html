@@ -55,16 +55,19 @@ form h2{margin:0;font-size:32px}input,select{width:100%;padding:15px;font-size:1
 .tariffs label:has(input:checked){border-color:#16803c;background:#eefaf2}
 .tariffs input{width:auto}.tariffs .amt{margin-left:auto;font-size:22px}
 form label.lab{font-weight:900;display:grid;gap:6px}
-</style></head><body>
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:4px 2px 10px;margin:12px -18px 4px;padding-left:18px;padding-right:18px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button.chip{flex:0 0 148px;height:168px;border-radius:22px;scroll-snap-align:start;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;font-size:19px;font-weight:950;text-align:left;color:#fff;text-shadow:0 2px 10px #000;border:3px solid transparent;box-shadow:0 10px 24px #0008;transition:transform .2s,border-color .2s}
+.chips button.chip[aria-pressed="true"]{border-color:#2ee06f;transform:scale(1.04);background-color:#16803c}
+@media(min-width:800px){.chips button.chip{flex-basis:190px;height:210px}}</style></head><body>
 <header class="hero"><img class="bg" id="heroImg" src="assets/hero-sharp.svg" alt="Lidé v Brně v pohybu s měkkými meči a štíty"><div class="hero-in"><span class="badge">BRNO · PO/SO/ST/ČT 18:00–20:00</span><h1>Historie, fantasy, luk a meč:<br><span class="gold">pohyb, komunita, parta, LARP — Brno.</span></h1><p class="lead">Měkký meč, štít a luk. Bezpečně, venku, mezi lidmi. Žádná ocel, žádné rány do hlavy.</p><p style="margin:12px 0 0;font-weight:900;color:#7ee2a0">Co tě láká? Ťukni:</p><div class="chips" role="group" aria-label="Vyber zájem">
-<button type="button" class="chip" data-interest="Luk" data-img="assets/interest-luk.svg" data-text="Střelba z luku bezpečnými měkkými šípy, role lučištníka na poli a krytí party. Luk ti půjčíme.">🏹 Luk</button>
-<button type="button" class="chip" data-interest="LARP a role" data-img="assets/interest-larp.svg" data-text="Živá rolová hra: rytíř, lučištník, kopiník nebo bojovník se štítem. Kostým na začátek půjčíme zdarma.">🎭 LARP a role</button>
-<button type="button" class="chip" data-interest="Turnaje" data-img="assets/interest-turnaje.svg" data-text="Soutěžení není povinné. Když tě to chytne, připravíme tě na turnaje a naučíme tě vyhrávat.">🏆 Turnaje</button>
-<button type="button" class="chip" data-interest="Vedení týmu" data-img="assets/interest-vedeni.svg" data-text="Vedení lidí, taktika, komunikace pod tlakem a týmový duch — v pohybu, ne u stolu.">🧭 Vedení týmu</button>
-<button type="button" class="chip" data-interest="Historie" data-img="assets/interest-historie.svg" data-text="Středověká Morava, Vikingové a rytíři lehce a živě, bez šití za tisíce a pletení kroužkové zbroje roky.">🏰 Historie</button>
-<button type="button" class="chip" data-interest="Zdravý pohyb" data-img="assets/interest-pohyb.svg" data-text="Zdravé hýbání v partě lidí na čerstvém vzduchu, bezpečně a bez hrozeb. Přijď sám/sama, je to normální.">🌿 Zdravý pohyb</button>
-<button type="button" class="chip" data-interest="Noví lidé" data-img="assets/interest-lide.svg" data-text="Hotová parta už tu je. Nováčka spárujeme se zkušeným člověkem, během dvou hodin jsi mezi lidmi.">🤝 Noví lidé</button>
-<button type="button" class="chip" data-interest="Tým / firma" data-img="assets/interest-tym.svg" data-text="Nový týmový sport pro váš tým: reakce, taktika a komunikace. Skupina 8–20 lidí, 90 minut, 7 900 Kč.">👥 Tým / firma</button>
+<button type="button" class="chip" data-interest="Luk" data-img="assets/interest-luk.svg" data-text="Střelba z luku bezpečnými měkkými šípy, role lučištníka na poli a krytí party. Luk ti půjčíme." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-luk.svg)">🏹 Luk</button>
+<button type="button" class="chip" data-interest="LARP a role" data-img="assets/interest-larp.svg" data-text="Živá rolová hra: rytíř, lučištník, kopiník nebo bojovník se štítem. Kostým na začátek půjčíme zdarma." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-larp.svg)">🎭 LARP a role</button>
+<button type="button" class="chip" data-interest="Turnaje" data-img="assets/interest-turnaje.svg" data-text="Soutěžení není povinné. Když tě to chytne, připravíme tě na turnaje a naučíme tě vyhrávat." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-turnaje.svg)">🏆 Turnaje</button>
+<button type="button" class="chip" data-interest="Vedení týmu" data-img="assets/interest-vedeni.svg" data-text="Vedení lidí, taktika, komunikace pod tlakem a týmový duch — v pohybu, ne u stolu." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-vedeni.svg)">🧭 Vedení týmu</button>
+<button type="button" class="chip" data-interest="Historie" data-img="assets/interest-historie.svg" data-text="Středověká Morava, Vikingové a rytíři lehce a živě, bez šití za tisíce a pletení kroužkové zbroje roky." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-historie.svg)">🏰 Historie</button>
+<button type="button" class="chip" data-interest="Zdravý pohyb" data-img="assets/interest-pohyb.svg" data-text="Zdravé hýbání v partě lidí na čerstvém vzduchu, bezpečně a bez hrozeb. Přijď sám/sama, je to normální." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-pohyb.svg)">🌿 Zdravý pohyb</button>
+<button type="button" class="chip" data-interest="Noví lidé" data-img="assets/interest-lide.svg" data-text="Hotová parta už tu je. Nováčka spárujeme se zkušeným člověkem, během dvou hodin jsi mezi lidmi." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-lide.svg)">🤝 Noví lidé</button>
+<button type="button" class="chip" data-interest="Tým / firma" data-img="assets/interest-tym.svg" data-text="Nový týmový sport pro váš tým: reakce, taktika a komunikace. Skupina 8–20 lidí, 90 minut, 7 900 Kč." style="background-image:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72)),url(assets/interest-tym.svg)">👥 Tým / firma</button>
 </div><div class="interest" id="interestBox" aria-live="polite"></div><div class="cta"><a class="btn red" href="#objednat">Přijít — 300 Kč</a><a class="btn wa" href="https://wa.me/420702914842?text=TR%C3%89NINK">WhatsApp · otázky</a></div><a class="scrolltap" href="#detaily">↓ Co tě čeká</a></div></header>
 <main id="detaily">
 <section class="segments">
@@ -129,7 +132,7 @@ form label.lab{font-weight:900;display:grid;gap:6px}
 const box=document.getElementById('interestBox');
 document.querySelectorAll('button.chip').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('button.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
- b.setAttribute('aria-pressed','true');
+ b.setAttribute('aria-pressed','true');b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
  document.getElementById('interestField').value=b.dataset.interest;
  try{localStorage.setItem('druzina-interest',b.dataset.interest)}catch(e){}
  box.innerHTML='<b>'+b.dataset.interest+'</b><br>'+b.dataset.text+'<br><a href="#objednat">Vybrat datum a přijít ↓</a>';
