@@ -1,44 +1,99 @@
 <!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trénink v Brně leden 2027 | Družina Moravy</title><meta name="description" content="Hotová parta v Brně. Pondělí a sobota 18:00-20:00, okolí Nové Zbrojovky. Měkké bezpečné zbraně, žádná ocel. První trénink 300 Kč, Starter 4 1000 Kč.">
-<link rel="icon" href="favicon.svg"><style>
-*{box-sizing:border-box}body{margin:0;background:#081a30;color:#f4efe3;font-family:system-ui,sans-serif}main{max-width:980px;margin:auto;padding:20px 16px 60px}
-h1{font-size:clamp(38px,8vw,72px);line-height:.95;margin:18px 0}.lead{font-size:20px;color:#dbe6f3}.gold{color:#f2c94c}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}.card{background:#12365d;border:1px solid #ffffff33;border-radius:20px;padding:20px}
-.price{font-size:38px;font-weight:900;color:#f2c94c}form{background:#fff;color:#081a30;border-radius:20px;padding:20px;display:grid;gap:12px}
-input,select{width:100%;padding:14px;font-size:17px;border:1px solid #999;border-radius:12px}button{background:#c0392b;color:#fff;border:0;padding:16px;font-size:19px;font-weight:900;border-radius:999px;cursor:pointer}
-#pay{display:none;background:#fff;color:#081a30;border-radius:20px;padding:20px;text-align:center}#qr{display:flex;justify-content:center;margin:14px}
-.small{color:#b9c9dc;font-size:14px}.btn{display:inline-block;background:#f2c94c;color:#081a30;padding:13px 20px;border-radius:999px;font-weight:900;text-decoration:none}
-</style></head><body><main>
-<img src="moravian-eagle.svg" width="64" alt="Družina Moravy">
-<h1>Nemáš s kým se hýbat?<br><span class="gold">Parta už existuje.</span></h1>
-<p class="lead">Přijď sám/sama, je to normální. Vybavení půjčíme na místě. <b>Měkké bezpečné zbraně, žádná ocel, žádné rány do hlavy.</b></p>
-<div class="grid">
-<div class="card"><h2>Leden 2027</h2><p><b>Pondělí a sobota 18:00–20:00</b><br>Okolí Nové Zbrojovky, Brno<br>Přesné místo po zaplacení.</p></div>
-<div class="card"><h2>První trénink</h2><div class="price">300 Kč</div><p>2 hodiny, vybavení v ceně</p></div>
-<div class="card"><h2>Starter 4</h2><div class="price">1 000 Kč</div><p>4 návštěvy do 30 dnů</p></div>
-</div>
-<h2>Objednat a zaplatit hned</h2>
-<form id="f">
-<input name="name" required placeholder="Jméno a příjmení">
+<title>Družina Moravy Brno — týmový trénink s měkkými zbraněmi</title>
+<meta name="description" content="Lidé v Brně trénují v hotové partě i se svým týmem. Měkké bezpečné zbraně, žádná ocel. Po a So 18:00–20:00, první trénink 300 Kč, objednávka a QR platba hned.">
+<link rel="icon" href="favicon.svg"><meta property="og:image" content="https://druzinamoravy.cz/assets/hero-real.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07182e;color:#f7f1df;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.45}
+a{color:inherit}.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,36,.18),rgba(4,18,36,.55) 55%,#07182e 98%)}
+.hero-in{position:relative;z-index:2;width:min(1120px,100%);margin:auto;padding:96px 18px 34px}
+.badge{display:inline-block;background:#c0392b;color:#fff;font-weight:900;padding:8px 14px;border-radius:999px;letter-spacing:.02em}
+h1{font-size:clamp(42px,8.5vw,88px);line-height:.94;margin:16px 0 12px;max-width:900px;text-shadow:0 3px 24px #0009}
+.gold{color:#f2c94c}.lead{font-size:clamp(19px,2.6vw,25px);max-width:760px;color:#fff;text-shadow:0 2px 14px #000}
+.caption{font-size:14px;color:#dbe6f3;margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.btn{display:inline-block;background:#f2c94c;color:#07182e;padding:16px 24px;border-radius:999px;font-weight:950;text-decoration:none;font-size:19px;border:0;cursor:pointer}
+.btn.red{background:#d43a2a;color:#fff}.btn.ghost{background:#ffffff22;color:#fff;border:1px solid #ffffff88;backdrop-filter:blur(4px)}
+main{width:min(1120px,100%);margin:auto;padding:10px 18px 90px}
+.segments{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin:18px 0}
+.seg{border-radius:24px;padding:24px;border:1px solid #ffffff2e;background:linear-gradient(160deg,#12365d,#0b2747)}
+.seg.team{background:linear-gradient(160deg,#5d2b12,#3d1c0b)}
+.seg h2{font-size:31px;line-height:1.05;margin:6px 0 10px}.seg p{color:#e8eef7;font-size:18px}
+.kicker{font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:#f2c94c;font-size:13px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
+.proof figure{margin:0;background:#0d2a4b;border-radius:20px;overflow:hidden;border:1px solid #ffffff26}
+.proof img{width:100%;height:230px;object-fit:cover;display:block}.proof figcaption{padding:14px 16px;color:#e8eef7}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.fact{background:#fff;color:#07182e;border-radius:18px;padding:18px}.fact b{font-size:24px;display:block}
+.order{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start;margin-top:28px}
+@media(max-width:820px){.order{grid-template-columns:1fr}.hero{min-height:88svh}}
+form{background:#fff;color:#07182e;border-radius:24px;padding:24px;display:grid;gap:12px}
+form h2{margin:0;font-size:32px}input,select{width:100%;padding:15px;font-size:17px;border:1px solid #9aa7b5;border-radius:12px;background:#fff}
+.paycard{background:#f2c94c;color:#07182e;border-radius:24px;padding:24px}.paycard h2{margin-top:0;font-size:30px}
+.price{font-size:42px;font-weight:950;line-height:1}.small{color:#b9c9dc;font-size:14px}.paycard .small{color:#4a3d08}
+#pay{display:none;background:#fff;color:#07182e;border-radius:24px;padding:24px;text-align:center;margin-top:16px}#qr{display:flex;justify-content:center;margin:14px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;display:none;gap:10px}.sticky a{flex:1;text-align:center}
+@media(max-width:700px){.sticky{display:flex}main{padding-bottom:110px}}
+</style></head><body>
+<header class="hero">
+<img class="bg" src="assets/hero-real.svg" alt="Naši lidé na tréninku Družiny Moravy v Brně, měkké meče a štíty">
+<div class="hero-in">
+<span class="badge">BRNO · PONDĚLÍ A SOBOTA 18:00–20:00</span>
+<h1>Lidé sem chodí trénovat.<br><span class="gold">Přijď mezi ně.</span></h1>
+<p class="lead">Týmová hra s měkkým mečem, štítem a lukem. Reakce, rychlost, taktika a parta, která tě vezme do hry. <b>Měkké bezpečné zbraně, žádná ocel, žádné rány do hlavy.</b></p>
+<div class="cta"><a class="btn red" href="#objednat">Objednat první trénink — 300 Kč</a><a class="btn ghost" href="#tym">Máme vlastní tým</a></div>
+<p class="caption">Na fotografii jsou naši lidé na skutečném tréninku v Brně. Vybavení půjčíme na místě, okolí Nové Zbrojovky, přesné místo po zaplacení.</p>
+</div></header>
+<main>
+<section class="segments">
+<article class="seg"><div class="kicker">Nemáš partu?</div><h2>Hotová parta už tu je</h2>
+<p>Přijď sám nebo sama, je to normální. Nemusíš nikoho shánět ani nic umět. Nováčka spárujeme se zkušeným člověkem a během dvou hodin jsi v pohybu, ve hře a mezi lidmi.</p>
+<p><b>První trénink 300 Kč · Starter 4 za 1 000 Kč</b></p><a class="btn" href="#objednat">Chci přijít sám/sama</a></article>
+<article class="seg team" id="tym"><div class="kicker">Máš tým?</div><h2>Volejbal. Florbal. A co dál?</h2>
+<p>Pro ty, kdo už sportují: jiná forma týmové hry. Čtení soupeře, reakce, krytí, taktika a komunikace pod tlakem — neméně, místy i bezpečněji než volejbal.</p>
+<p>Přijď s týmem, kolegy nebo celou partou. <b>Skupina 8–20 lidí, 90 minut, 7 900 Kč.</b></p><a class="btn" href="#objednat" onclick="document.getElementById('product').value='7900'">Objednat pro tým</a></article>
+</section>
+
+<section class="proof" aria-label="Skuteční lidé a skupiny">
+<figure><img src="assets/hero-real.svg" alt="Skupinový trénink s měkkými meči a štíty"><figcaption><b>Pravidelné tréninky v Brně.</b> Pondělí a sobota 18:00–20:00, středa a čtvrtek na vyžádání.</figcaption></figure>
+<figure><img src="assets/training.svg" alt="Trénink Družiny Moravy"><figcaption><b>Lidé si kupují první trénink a Starter 4.</b> Dvě hodiny pohybu, vybavení v ceně, místo po zaplacení.</figcaption></figure>
+<figure><img src="assets/proof-gym.svg" alt="Skupinový program Družiny Moravy"><figcaption><b>Skupiny si objednávají vlastní blok.</b> Firmy, školy a dětské skupiny, 8–20 lidí, program na míru věku.</figcaption></figure>
+</section>
+
+<section class="facts">
+<div class="fact"><b>300 Kč</b>první trénink, 2 hodiny</div>
+<div class="fact"><b>1 000 Kč</b>Starter 4, čtyři návštěvy do 30 dnů</div>
+<div class="fact"><b>7 900 Kč</b>tým / skupina 8–20, 90 minut</div>
+<div class="fact"><b>10+</b>děti a mladí 10–17 jen přes rodiče</div>
+</section>
+
+<section class="order" id="objednat">
+<form id="f"><h2>Objednat a zaplatit hned</h2>
+<p>Vyber, vyplň a zaplať QR kódem. Žádné čekání na odpověď, místo držíme po připsání platby.</p>
+<input name="name" required placeholder="Jméno a příjmení / název týmu">
 <input name="contact" required placeholder="Telefon / WhatsApp nebo e-mail">
-<select name="date" required><option value="">Vyber den</option><option>Pondělí 18:00</option><option>Sobota 18:00</option></select>
-<select name="product" id="product"><option value="300">První trénink — 300 Kč</option><option value="1000">Starter 4 — 1 000 Kč</option></select>
+<select name="date" required><option value="">Vyber den</option><option>Pondělí 18:00</option><option>Sobota 18:00</option><option>Středa / čtvrtek na vyžádání</option><option>Tým — domluvíme termín</option></select>
+<select name="product" id="product"><option value="300">První trénink — 300 Kč</option><option value="1000">Starter 4 — 1 000 Kč</option><option value="7900">Tým / skupina 8–20 — 7 900 Kč</option></select>
 <label><input type="checkbox" required style="width:auto"> Je mi 18+ / přihlašuji dítě 10–17 let jako rodič či zákonný zástupce</label>
-<button>Zobrazit QR k platbě</button>
+<button class="btn red" type="submit">Zobrazit QR k platbě</button>
 </form>
+<div><div class="paycard"><h2>Co kupuješ</h2><div class="price">Pohyb + parta</div>
+<p>Dvě hodiny týmové hry s měkkými bezpečnými zbraněmi, vybavení na místě, vedení a lidé, se kterými se dá pokračovat i příští týden.</p>
+<p><b>Platba na účet spolku Družina Moravy, z. s. 2703598853/2010.</b> Po zaplacení pošli potvrzení na WhatsApp, přesné místo pošleme obratem.</p>
+<p class="small">Jedno přeložení termínu při omluvě předem. Děti 10–17 pouze přes rodiče / zákonného zástupce.</p></div>
 <div id="pay"><h2>Zaplať QR kódem</h2><div id="qr"></div><p id="details"></p>
 <p>Účet Družina Moravy, z. s.: <b>2703598853/2010</b></p>
-<p>Po zaplacení pošli potvrzení, přesné místo ti pošleme obratem.</p>
-<a class="btn" id="wa" target="_blank">Poslat objednávku na WhatsApp</a>
-<p><a id="mail">nebo e-mailem admin@druzinamoravy.cz</a></p></div>
-<p class="small">Děti a mladí 10–17 let pouze přes rodiče / zákonného zástupce. Místo je rezervované po připsání platby. Jedno přeložení termínu zdarma při omluvě předem.</p>
-<p class="small">Družina Moravy, z. s., IČO 29876150 · admin@druzinamoravy.cz · +420 702 914 842</p>
+<a class="btn" id="wa" target="_blank" rel="noopener">Poslat objednávku na WhatsApp</a>
+<p><a id="mail" style="color:#07182e">nebo e-mailem admin@druzinamoravy.cz</a></p></div></div>
+</section>
+<p class="small">Družina Moravy, z. s., IČO 29876150 · admin@druzinamoravy.cz · +420 702 914 842 · Tým, morálka, pohyb. Meč je nástroj, komunita je cíl.</p>
 </main>
+<div class="sticky"><a class="btn red" href="#objednat">Objednat — 300 Kč</a><a class="btn" href="https://wa.me/420702914842?text=TR%C3%89NINK">WhatsApp</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
 const amount=d.get('product'), vs='27'+String(Date.now()).slice(-8);
-const msg=`Družina Moravy ${d.get('name')} ${d.get('date')}`;
+const msg=`Druzina Moravy ${d.get('name')} ${d.get('date')}`;
 const spd=`SPD*1.0*ACC:CZ4220100000002703598853*AM:${amount}.00*CC:CZK*X-VS:${vs}*MSG:${msg}`;
 document.getElementById('qr').innerHTML='';new QRCode(document.getElementById('qr'),{text:spd,width:260,height:260});
 document.getElementById('details').innerHTML=`<b>${amount} Kč</b> · variabilní symbol <b>${vs}</b><br>${d.get('name')} · ${d.get('date')}`;
