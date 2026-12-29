@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Družina Moravy — zaplatit QR a přijít na trénink v Brně</title>
+<meta name="description" content="Trénink v Brně pondělí a sobota 18:00–20:00. Jedna návštěva 300 Kč, 30 dní bez limitu 1 200 Kč. Měkké bezpečné zbraně, helma povinná, vybavení zdarma.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#071a3a;color:#fff;line-height:1.45}
+.wrap{max-width:560px;margin:auto;padding:22px 18px 40px}h1{font-size:34px;line-height:1.12;margin:8px 0 10px}h2{font-size:22px;margin:22px 0 8px}
+.sub{font-size:18px}.badge{display:inline-block;background:#ffd400;color:#071a3a;font-weight:800;border-radius:999px;padding:5px 12px}
+button{width:100%;padding:17px 14px;margin:7px 0;border:3px solid transparent;border-radius:15px;font-size:20px;font-weight:800;background:#16a34a;color:#fff;cursor:pointer;text-align:left}
+button small{display:block;font-size:15px;font-weight:600;opacity:.95}button.sel{border-color:#ffd400;background:#15803d}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dates button{font-size:17px;text-align:center;padding:13px 6px}
+.pay{background:#fff;color:#111;border-radius:18px;padding:20px;margin-top:16px}.qr{display:grid;place-items:center;min-height:240px}
+.qr img,.qr canvas{max-width:240px;height:auto}.rows{font-size:17px}.rows b{white-space:nowrap}
+a.btn{display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;font-size:19px;border-radius:14px;padding:16px;margin-top:14px}
+input{width:100%;padding:14px;border-radius:12px;border:2px solid #cbd5e1;font-size:17px;margin:6px 0}
+small{opacity:.9}.warn{background:#fff7cc;color:#111;border-radius:12px;padding:12px 14px}
+</style>
+</head>
+<body><div class="wrap">
+<span class="badge">Brno · Nová Zbrojovka a okolí</span>
+<h1>Zaplať QR a přijď na trénink</h1>
+<p class="sub"><b>Pondělí a sobota 18:00–20:00.</b> Hotová parta, přijít sám/sama je normální. Měkké bezpečné zbraně, žádná ocel, žádné rány do hlavy. <b>Helma povinná, vybavení zdarma.</b> Přesné místo po platbě.</p>
+
+<h2>1. Vyber datum</h2>
+<div class="dates" id="dates"></div>
+
+<h2>2. Vyber částku</h2>
+<button data-amt="300" data-code="01" data-label="TRENINK">1 trénink — 300 Kč<small>první návštěva, vybavení v ceně</small></button>
+<button data-amt="1200" data-code="11" data-label="MESIC 30 DNI">30 dní bez limitu — 1 200 Kč<small>pondělí + sobota, všechny tréninky</small></button>
+<button data-amt="900" data-code="21" data-label="DOPLATEK 900">Doplatek — 900 Kč<small>jen do 48 hodin po prvním tréninku: 300 + 900 = 1 200 Kč za měsíc</small></button>
+
+<div class="pay">
+<h2 style="margin-top:0">3. Naskenuj QR ve své bankovní aplikaci</h2>
+<div class="qr" id="qr" role="img" aria-label="QR platba Družina Moravy"></div>
+<p class="rows">Příjemce: <b>Družina Moravy, z. s.</b><br>
+Účet: <b>2703598853/2010</b><br>
+Částka: <b id="amt">300 Kč</b> · Variabilní symbol: <b id="vs"></b><br>
+Zpráva pro příjemce: <b id="msg"></b></p>
+<label>Jméno a telefon (pro zprávu po platbě)<input id="who" autocomplete="name" placeholder="jméno, telefon"></label>
+<a class="btn" id="confirm" href="#" target="_blank" rel="noopener">Zaplatil/a jsem — poslat zprávu</a>
+<p>Po zaplacení pošli zprávu: <b>zaplatil/a, jméno, telefon, datum</b>. Přesné místo pošleme po kontrole platby.</p>
+<p class="warn">Děti 10–17 let: platí a píše rodič nebo zákonný zástupce. Přesné místo dostane rodič.</p>
+</div>
+<p><small>Skenuj QR jen ve své bankovní aplikaci a zkontroluj příjemce Družina Moravy, z. s. Tým, morálka, pohyb. Meč je nástroj, komunita je cíl.</small></p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var state={amt:300,code:'01',label:'TRENINK',date:null};
+function fmt(d){return d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear()}
+function ymd(d){return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+var box=document.getElementById('dates'),d=new Date();d.setHours(0,0,0,0);var added=0;
+while(added<4){var day=d.getDay();if(day===1||day===6){(function(dd){var b=document.createElement('button');b.textContent=(day===1?'Pondělí ':'Sobota ')+fmt(dd);b.onclick=function(){state.date=new Date(dd);mark();render()};b.dataset.ymd=ymd(dd);box.appendChild(b);if(!state.date)state.date=new Date(dd)})(new Date(d));added++}d.setDate(d.getDate()+1)}
+document.querySelectorAll('button[data-amt]').forEach(function(b){b.onclick=function(){state.amt=+b.dataset.amt;state.code=b.dataset.code;state.label=b.dataset.label;mark();render()}});
+document.getElementById('who').addEventListener('input',render);
+function mark(){document.querySelectorAll('#dates button').forEach(function(b){b.classList.toggle('sel',b.dataset.ymd===ymd(state.date))});
+document.querySelectorAll('button[data-amt]').forEach(function(b){b.classList.toggle('sel',+b.dataset.amt===state.amt)})}
+function render(){var vs=ymd(state.date)+state.code;var msg=state.label+' '+fmt(state.date).replace(/ /g,'');
+document.getElementById('amt').textContent=state.amt.toLocaleString('cs-CZ')+' Kč';
+document.getElementById('vs').textContent=vs;document.getElementById('msg').textContent=msg;
+var spd='SPD*1.0*ACC:CZ4220100000002703598853*AM:'+state.amt+'.00*CC:CZK*X-VS:'+vs+'*MSG:'+msg+'*RN:DRUZINA MORAVY';
+var qr=document.getElementById('qr');qr.innerHTML='';
+if(window.QRCode){new QRCode(qr,{text:spd,width:240,height:240,correctLevel:QRCode.CorrectLevel.M})}
+else{qr.textContent='QR se nenačetl — zadej platbu ručně podle údajů níže.'}
+var who=document.getElementById('who').value.trim();
+var text='Zaplatil/a jsem '+state.amt+' Kč QR platbou. Datum: '+fmt(state.date)+'. '+(who?who+'. ':'Jméno, telefon: ');
+document.getElementById('confirm').href='https://wa.me/420702914842?text='+encodeURIComponent(text)}
+mark();render();
+</script>
+</body></html>
