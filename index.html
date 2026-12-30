@@ -149,12 +149,7 @@ fieldset.days legend{font-weight:700;font-size:15px;padding:0;margin-bottom:8px}
 .bullets li{position:relative;padding-left:26px;font-size:16.5px;color:var(--ink)}
 .bullets li::before{content:"";position:absolute;left:2px;top:9px;width:10px;height:10px;border-radius:3px;
   background:var(--yellow);box-shadow:0 0 0 1.5px rgba(0,0,0,.18) inset}
-.dates-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:760px){.dates-row{grid-template-columns:repeat(3,1fr)}}
-.day span{flex-direction:column;gap:1px;padding:10px 6px}
-.day .dw{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.day .dd{font-size:19px;font-weight:700}
-.day .dt{font-size:13.5px;font-weight:600;color:var(--muted)}
+.dates-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px} @media(min-width:760px){.dates-row{grid-template-columns:repeat(3,1fr)}} @media(min-width:1020px){.dates-row{grid-template-columns:repeat(6,1fr)}} .dates-row .day>span{min-height:46px;padding:8px 6px 8px 30px;gap:6px;white-space:nowrap} .dates-row .day span span{display:inline;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none} .day .dw{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em} .day .dd{font-size:17px;font-weight:800} .day .dt{font-size:13px;font-weight:600;color:var(--muted)} .dates-row .day input{top:50%;left:9px;transform:translateY(-50%)}
 .pay{display:none;margin-top:18px;border-top:2px dashed var(--line);padding-top:18px}
 .pay.show{display:block}
 .pay-grid{display:grid;gap:16px;justify-items:center;text-align:center}
@@ -503,7 +498,7 @@ select(0,false);
       var inp=document.createElement("input");
       inp.type="radio"; inp.name="den"; inp.value=label; inp.required=true;
       var sp=document.createElement("span");
-      sp.innerHTML='<span class="dw">'+dny[wd]+'</span><span class="dd">'+d.getDate()+'. '+(d.getMonth()+1)+'.</span><span class="dt">18:00–20:00</span>';
+      sp.innerHTML='<span class="dw">'+(wd===1?'po':'so')+'</span><span class="dd">'+d.getDate()+'. '+(d.getMonth()+1)+'.</span><span class="dt">18–20</span>';
       lab.appendChild(inp); lab.appendChild(sp); row.appendChild(lab);
       made++;
     }
